@@ -43,7 +43,7 @@ export class Game {
   @Property({ type: "json", columnType: "jsonb", nullable: false, comment: "현재 보드 (이어두기용)" })
   board!: object;
 
-  @Enum({ fieldName: "winner", nullable: true, comment: "승리한 진영 (무승부 · 진행 중이면 비어 있음)", items: () => SideEnum })
+  @Enum({ fieldName: "winner", nullable: true, comment: "승리한 진영 (진행 중이면 비어 있음)", items: () => SideEnum })
   winner?: SideEnum;
 
   @Enum({ fieldName: "result_reason", nullable: true, comment: "종료 사유", items: () => ResultReasonEnum })

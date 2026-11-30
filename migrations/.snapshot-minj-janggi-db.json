@@ -83,7 +83,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "unique": true,
+          "unique": false,
           "length": 255,
           "precision": null,
           "scale": null,
@@ -100,7 +100,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "unique": true,
+          "unique": false,
           "length": 255,
           "precision": null,
           "scale": null,
@@ -272,26 +272,22 @@
       },
       "indexes": [
         {
-          "columnNames": [
-            "email"
-          ],
+          "columnNames": [],
           "composite": false,
           "constraint": false,
           "keyName": "app_user_email_unique",
           "primary": false,
           "unique": true,
-          "where": "(deleted_at IS NULL) AND (email IS NOT NULL)"
+          "expression": "create unique index \"app_user_email_unique\" on \"app_user\" (\"email\") where \"deleted_at\" is null and \"email\" is not null"
         },
         {
-          "columnNames": [
-            "guest_token_hash"
-          ],
+          "columnNames": [],
           "composite": false,
           "constraint": false,
           "keyName": "app_user_guest_token_unique",
           "primary": false,
           "unique": true,
-          "where": "(deleted_at IS NULL) AND (guest_token_hash IS NOT NULL)"
+          "expression": "create unique index \"app_user_guest_token_unique\" on \"app_user\" (\"guest_token_hash\") where \"deleted_at\" is null and \"guest_token_hash\" is not null"
         },
         {
           "columnNames": [
@@ -548,7 +544,8 @@
             "CHECKMATE",
             "RESIGN",
             "TIMEOUT",
-            "DRAW"
+            "SCORE",
+            "PASS"
           ],
           "mappedType": "enum"
         },
@@ -672,7 +669,7 @@
           "precision": null,
           "scale": null,
           "default": null,
-          "comment": "승리한 진영 (무승부 · 진행 중이면 비어 있음)",
+          "comment": "승리한 진영 (진행 중이면 비어 있음)",
           "collation": null,
           "enumItems": [
             "CHO",
@@ -693,22 +690,20 @@
           "unique": true
         },
         {
-          "columnNames": [
-            "status",
-            "updated_at"
-          ],
-          "composite": true,
+          "columnNames": [],
+          "composite": false,
           "constraint": false,
           "keyName": "game_status_updated_idx",
           "primary": false,
-          "unique": false
+          "unique": false,
+          "expression": "create index \"game_status_updated_idx\" on \"game\" (\"status\", \"updated_at\")"
         }
       ],
       "checks": [
         {
           "name": "game_result_reason_check",
-          "expression": "\"result_reason\" in ('CHECKMATE', 'RESIGN', 'TIMEOUT', 'DRAW')",
-          "definition": "check (\"result_reason\" in ('CHECKMATE', 'RESIGN', 'TIMEOUT', 'DRAW'))",
+          "expression": "\"result_reason\" in ('CHECKMATE', 'RESIGN', 'TIMEOUT', 'SCORE', 'PASS')",
+          "definition": "check (\"result_reason\" in ('CHECKMATE', 'RESIGN', 'TIMEOUT', 'SCORE', 'PASS'))",
           "columnName": "result_reason"
         },
         {
@@ -880,7 +875,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": null,
           "precision": null,
           "scale": null,
@@ -1023,27 +1018,22 @@
       },
       "indexes": [
         {
-          "columnNames": [
-            "game_id",
-            "move_no"
-          ],
-          "composite": true,
+          "columnNames": [],
+          "composite": false,
           "constraint": false,
           "keyName": "game_move_game_idx",
           "primary": false,
-          "unique": false
+          "unique": false,
+          "expression": "create index \"game_move_game_idx\" on \"game_move\" (\"game_id\", \"move_no\")"
         },
         {
-          "columnNames": [
-            "game_id",
-            "move_no"
-          ],
-          "composite": true,
+          "columnNames": [],
+          "composite": false,
           "constraint": false,
           "keyName": "game_move_game_no_unique",
           "primary": false,
           "unique": true,
-          "where": "deleted_at IS NULL"
+          "expression": "create unique index \"game_move_game_no_unique\" on \"game_move\" (\"game_id\", \"move_no\") where deleted_at is null"
         },
         {
           "columnNames": [
@@ -1172,7 +1162,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": null,
           "precision": null,
           "scale": null,
@@ -1378,16 +1368,13 @@
       },
       "indexes": [
         {
-          "columnNames": [
-            "game_id",
-            "side"
-          ],
-          "composite": true,
+          "columnNames": [],
+          "composite": false,
           "constraint": false,
           "keyName": "game_player_game_side_unique",
           "primary": false,
           "unique": true,
-          "where": "deleted_at IS NULL"
+          "expression": "create unique index \"game_player_game_side_unique\" on \"game_player\" (\"game_id\", \"side\") where deleted_at is null"
         },
         {
           "columnNames": [
@@ -1400,15 +1387,13 @@
           "unique": true
         },
         {
-          "columnNames": [
-            "user_id",
-            "game_id"
-          ],
-          "composite": true,
+          "columnNames": [],
+          "composite": false,
           "constraint": false,
           "keyName": "game_player_user_idx",
           "primary": false,
-          "unique": false
+          "unique": false,
+          "expression": "create index \"game_player_user_idx\" on \"game_player\" (\"user_id\", \"game_id\")"
         }
       ],
       "checks": [
@@ -1477,7 +1462,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": 30,
           "precision": null,
           "scale": null,
@@ -1697,15 +1682,13 @@
       },
       "indexes": [
         {
-          "columnNames": [
-            "code"
-          ],
+          "columnNames": [],
           "composite": false,
           "constraint": false,
           "keyName": "level_code_unique",
           "primary": false,
           "unique": true,
-          "where": "deleted_at IS NULL"
+          "expression": "create unique index \"level_code_unique\" on \"level\" (\"code\") where deleted_at is null"
         },
         {
           "columnNames": [
@@ -1831,7 +1814,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": 10,
           "precision": null,
           "scale": null,
@@ -2034,15 +2017,13 @@
       },
       "indexes": [
         {
-          "columnNames": [
-            "code"
-          ],
+          "columnNames": [],
           "composite": false,
           "constraint": false,
           "keyName": "setup_code_unique",
           "primary": false,
           "unique": true,
-          "where": "deleted_at IS NULL"
+          "expression": "create unique index \"setup_code_unique\" on \"setup\" (\"code\") where deleted_at is null"
         },
         {
           "columnNames": [
@@ -2112,7 +2093,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": 50,
           "precision": null,
           "scale": null,
@@ -2214,7 +2195,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": null,
           "precision": null,
           "scale": null,
@@ -2315,26 +2296,22 @@
       },
       "indexes": [
         {
-          "columnNames": [
-            "code"
-          ],
+          "columnNames": [],
           "composite": false,
           "constraint": false,
           "keyName": "time_control_code_unique",
           "primary": false,
           "unique": true,
-          "where": "deleted_at IS NULL"
+          "expression": "create unique index \"time_control_code_unique\" on \"time_control\" (\"code\") where deleted_at is null"
         },
         {
-          "columnNames": [
-            "is_default"
-          ],
+          "columnNames": [],
           "composite": false,
           "constraint": false,
           "keyName": "time_control_default_unique",
           "primary": false,
           "unique": true,
-          "where": "(is_default = true) AND (deleted_at IS NULL)"
+          "expression": "create unique index \"time_control_default_unique\" on \"time_control\" (\"is_default\") where is_default = true and \"deleted_at\" is null"
         },
         {
           "columnNames": [
@@ -2563,7 +2540,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": null,
           "precision": null,
           "scale": null,
@@ -2586,15 +2563,13 @@
           "unique": true
         },
         {
-          "columnNames": [
-            "user_id"
-          ],
+          "columnNames": [],
           "composite": false,
           "constraint": false,
           "keyName": "user_setting_user_unique",
           "primary": false,
           "unique": true,
-          "where": "deleted_at IS NULL"
+          "expression": "create unique index \"user_setting_user_unique\" on \"user_setting\" (\"user_id\") where deleted_at is null"
         }
       ],
       "checks": [
