@@ -3,5 +3,7 @@
 FROM node:22-alpine
 WORKDIR /app
 COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile
+# --ignore-scripts: arm64 이미지를 x86 러너에서 QEMU 로 빌드할 때 esbuild 의 postinstall(바이너리 실행 확인)이 멈추는 것을 막음
+# (실행에 필요한 @esbuild/linux-arm64 바이너리는 패키지로 이미 설치되므로 스크립트 없이도 tsx 가 동작함)
+RUN yarn install --frozen-lockfile --ignore-scripts
 COPY . .
