@@ -16,6 +16,8 @@ const ENGINE_OPTIONS: Record<string, object> = {
   INTERMEDIATE: { maxDepth: 4, timeMs: 2500, ttBits: 18, quiescence: true, nullMove: true, lateMoveReduction: true, futility: true, noise: 0, blunderRate: 0 },
   // 상급: 시간이 허락하는 한 깊게(최대 40수), 풀 기능 탐색
   ADVANCED: { maxDepth: 40, timeMs: 10000, ttBits: 22, quiescence: true, nullMove: true, lateMoveReduction: true, futility: true, noise: 0, blunderRate: 0 },
+  // 최상: 설정을 일부러 비워 둠 → 백엔드 코드(DEFAULT_LEVEL_OPTIONS.master)의 값을 씀 (튜닝은 코드에서)
+  MASTER: {},
 };
 
 const LEVELS = [
@@ -23,6 +25,7 @@ const LEVELS = [
   { code: "NOVICE", name: "초급", description: "기본 규칙을 아는 분", sort_order: 2 },
   { code: "INTERMEDIATE", name: "중급", description: "수읽기를 즐기는 분", sort_order: 3 },
   { code: "ADVANCED", name: "상급", description: "도전적인 대국을 원하는 분", sort_order: 4 },
+  { code: "MASTER", name: "최상", description: "상급도 쉬운 분", sort_order: 5 },
 ];
 
 /**
